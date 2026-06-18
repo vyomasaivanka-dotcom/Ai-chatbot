@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot Portfolio</title>
+
+    <style>
+        body{
+            font-family:Arial,sans-serif;
+        }
+
+        #chatbot{
+            position:fixed;
+            bottom:20px;
+            right:20px;
+            width:350px;
+            background:white;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.3);
+            overflow:hidden;
+        }
+
+        #header{
+            background:#0078ff;
+            color:white;
+            padding:15px;
+            text-align:center;
+            font-weight:bold;
+        }
+
+        #chat{
+            height:300px;
+            overflow-y:auto;
+            padding:10px;
+        }
+
+        #msg{
+            width:70%;
+            padding:10px;
+        }
+
+        button{
+            padding:10px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Vyoma Sai Portfolio</h1>
+
+<div id="chatbot">
+
+    <div id="header">
+        🤖 AI Assistant
+    </div>
+
+    <div id="chat"></div>
+
+    <input
+        type="text"
+        id="msg"
+        placeholder="Ask me anything">
+
+    <button onclick="sendMessage()">
+        Send
+    </button>
+
+</div>
+
+<script>
+
+async function sendMessage(){
+
+    let msg = document.getElementById("msg").value;
+
+    if(msg==="") return;
+
+    document.getElementById("chat").innerHTML +=
+    "<p><b>You:</b> " + msg + "</p>";
+
+    document.getElementById("chat").innerHTML +=
+    "<p id='loading'><b>Bot:</b> Thinking...</p>";
+
+    let response = await fetch(
+        "http://127.0.0.1:5000/chat",
+        {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                message:msg
+            })
+        }
+    );
+
+    let data = await response.json();
+
+    document.getElementById("loading").remove();
+
+    document.getElementById("chat").innerHTML +=
+    "<p><b>Bot:</b> " + data.reply + "</p>";
+
+    document.getElementById("msg").value="";
+}
+
+</script>
+
+</body>
+</html>
